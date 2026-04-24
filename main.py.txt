@@ -1,0 +1,66 @@
+import streamlit as st
+
+st.set_page_config(page_title=CARMEN Goal Support Demo, layout=centered)
+
+st.title(CARMEN Personalized Goal Support Demo)
+st.caption(Static concept demo for cognitive assistance)
+
+st.header(User Profile)
+st.write(
+Age 90  
+Condition Mild cognitive impairment  
+Needs Step-by-step reminders, simple language, emotional reassurance  
+Preference Gentle encouragement and repeated cues
+)
+
+goals = {
+    Remember a family member’s name {
+        support Memory support,
+        steps [
+            Show the family member’s photo,
+            Say the person’s name clearly,
+            Share one familiar detail,
+            Ask the user to repeat the name gently
+        ],
+        robot This is Priya, your granddaughter. She visited you last Sunday. Let’s say her name together Priya.
+    },
+    Take medication {
+        support Routine support,
+        steps [
+            Remind user it is medication time,
+            Show which medicine to take,
+            Ask user to confirm after taking it,
+            Give positive reassurance
+        ],
+        robot It is time for your afternoon medicine. Please take the pill from the blue box. I’ll wait with you.
+    },
+    Make tea {
+        support Task guidance,
+        steps [
+            Boil water,
+            Place tea bag in cup,
+            Pour hot water carefully,
+            Wait two minutes,
+            Add milk or sugar if preferred
+        ],
+        robot Let’s make tea together. First, please boil some water. I’ll guide you one step at a time.
+    }
+}
+
+st.header(Select a Goal)
+selected_goal = st.selectbox(Choose a goal for the user, list(goals.keys()))
+
+if st.button(Generate Support Plan)
+    data = goals[selected_goal]
+
+    st.subheader(Support Plan)
+    st.write(fGoal {selected_goal})
+    st.write(fCognitive Support Type {data['support']})
+
+    st.write(Step-by-step guidance)
+    for i, step in enumerate(data[steps], start=1)
+        st.write(f{i}. {step})
+
+    st.info(fRobot says “{data['robot']}”)
+
+    st.success(Demo output generated using predefined user context.)
